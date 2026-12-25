@@ -208,6 +208,73 @@ bundles:
       accepts them through its webhook provider), and Headlamp is a compact
       Kubernetes dashboard.
 
+  - id: autoscaling
+    name: Autoscaling
+    version: Built-in Core
+    description: Workload and node scaling - KEDA event-driven scaling, Vertical Pod Autoscaler recommendations and the descheduler.
+    extends:
+      - base
+    apps:
+      - id: descheduler
+        order: 1
+      - id: keda
+        order: 2
+      - id: vertical-pod-autoscaler
+        order: 3
+    readme: |
+      # Autoscaling
+
+      KEDA scales workloads from events, the Vertical Pod Autoscaler right-sizes
+      requests from usage, and the descheduler evicts pods sitting on the wrong
+      node. They share the base metrics stack.
+
+  - id: backup
+    name: Backup
+    version: Built-in Core
+    description: Cluster backup and restore - Velero with MinIO as the S3 target.
+    apps:
+      - id: minio
+        order: 1
+      - id: velero
+        order: 2
+    readme: |
+      # Backup
+
+      MinIO provides the S3-compatible bucket and Velero backs up and restores
+      cluster resources and volumes into it - set the bucket and credentials in
+      the install values of both apps.
+
+  - id: identity
+    name: Identity
+    version: Built-in Core
+    description: Single sign-on - Dex or Keycloak as the OIDC provider, with OAuth2 Proxy in front of apps.
+    extends:
+      - base
+    apps:
+      - id: dex|keycloak
+        order: 1
+      - id: oauth2-proxy
+        order: 2
+    readme: |
+      # Identity
+
+      One OIDC provider for the cluster - Dex (or Keycloak when that is already
+      installed) - and OAuth2 Proxy, exposed through the base ingress, to put
+      login in front of apps that have none.
+
+  - id: policy
+    name: Policy
+    version: Built-in Core
+    description: Admission policy enforcement - Gatekeeper (OPA) or Kyverno, whichever is installed.
+    apps:
+      - id: gatekeeper|kyverno
+        order: 1
+    readme: |
+      # Policy
+
+      One admission policy engine: Gatekeeper when nothing else is installed,
+      or Kyverno when it already is. Install policies on top of it.
+
   - id: dev-platform
     name: Developer Platform
     version: Built-in Core
@@ -245,13 +312,14 @@ bundles:
       - messaging
       - service-mesh
       - homelab
+      - autoscaling
+      - backup
+      - identity
+      - policy
       - dev-platform
-    apps:
-      - id: velero
-        order: 1
     readme: |
       # Full Stack
 
-      The union of every built-in bundle plus Velero. Intended for demos and
+      The union of every built-in bundle. Intended for demos and
       large lab clusters - the resolved order installs each layer's
       dependencies first and keeps duplicates once.
