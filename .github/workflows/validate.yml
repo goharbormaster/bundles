@@ -1,0 +1,33 @@
+name: Validate bundles
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate bundles.yaml
+        run: |
+          pip install pyyaml
+          python - <<'PY'
+          import sys
+          import yaml
+
+          data = yaml.safe_load(open("bundles.yaml", encoding="utf-8"))
+          bundles = (data or {}).get("bundles") or []
+          ids = [b.get("id") for b in bundles]
+          dupes = sorted({i for i in ids if ids.count(i) > 1})
+          if dupes:
+              sys.exit(f"duplicate bundle ids: {dupes}")
+          known = set(ids)
+          bad = [(b.get("id"), e) for b in bundles for e in (b.get("extends") or []) if e not in known]
+          if bad:
+              sys.exit(f"extends unknown bundles: {bad}")
+          print(f"{len(bundles)} bundles OK")
+          PY
