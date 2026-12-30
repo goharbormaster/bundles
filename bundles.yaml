@@ -228,6 +228,49 @@ bundles:
       requests from usage, and the descheduler evicts pods sitting on the wrong
       node. They share the base metrics stack.
 
+  - id: gpu
+    name: GPU Workloads
+    version: Built-in Core
+    description: GPU platform for AI workloads - hardware discovery, an AI-aware scheduler (KAI or Volcano) and Kueue job queueing.
+    extends:
+      - base
+    apps:
+      - id: node-feature-discovery
+        order: 1
+      - id: kai-scheduler|volcano
+        order: 2
+      - id: kueue
+        order: 3
+    readme: |
+      # GPU Workloads
+
+      The scheduling layer for GPU clusters: Node Feature Discovery labels the
+      hardware, KAI Scheduler (or Volcano when it is already installed) places
+      gang-scheduled AI jobs, and Kueue holds work in queues until quota is
+      available.
+
+      Install a vendor GPU operator first (the GPU Device Plugin picker in the
+      create-cluster form or Cluster Settings) so the device plugin advertises
+      the accelerators.
+
+  - id: gpu-sharing
+    name: GPU Sharing
+    version: Built-in Core
+    description: HAMi virtualizes GPU memory and compute so several Pods can share one accelerator.
+    apps:
+      - id: hami
+        order: 1
+    readme: |
+      # GPU Sharing
+
+      HAMi splits a physical GPU into virtual devices with memory and compute
+      limits, so inference Pods and notebooks can share an accelerator instead
+      of each reserving a whole one.
+
+      Do not run HAMi's device plugin alongside the vendor GPU operator's device
+      plugin on the same nodes - pick one owner for `nvidia.com/gpu`,
+      `amd.com/gpu`, and the other vendor resources.
+
   - id: backup
     name: Backup
     version: Built-in Core
