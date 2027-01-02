@@ -274,7 +274,9 @@ bundles:
   - id: backup
     name: Backup
     version: Built-in Core
-    description: Cluster backup and restore - Velero with MinIO as the S3 target.
+    description: Cluster backup and restore - Velero with MinIO as the S3 target, on top of the storage stack it needs.
+    extends:
+      - storage
     apps:
       - id: minio
         order: 1
@@ -286,6 +288,9 @@ bundles:
       MinIO provides the S3-compatible bucket and Velero backs up and restores
       cluster resources and volumes into it - set the bucket and credentials in
       the install values of both apps.
+
+      Extends Storage because MinIO needs a default storage class for its
+      volume and Velero uses the snapshot controller for volume snapshots.
 
   - id: identity
     name: Identity
@@ -343,7 +348,7 @@ bundles:
   - id: full
     name: Full Stack
     version: Built-in Core
-    description: Every built-in bundle together - the reference "everything" installation.
+    description: Every workload bundle together - the reference "everything" installation (the GPU bundles are hardware-specific and installed separately).
     extends:
       - base
       - observability
@@ -363,6 +368,8 @@ bundles:
     readme: |
       # Full Stack
 
-      The union of every built-in bundle. Intended for demos and
+      The union of every workload bundle. Intended for demos and
       large lab clusters - the resolved order installs each layer's
-      dependencies first and keeps duplicates once.
+      dependencies first and keeps duplicates once. The GPU and GPU Sharing
+      bundles are hardware-specific, so install them separately on clusters
+      that have the accelerators.

@@ -13,7 +13,7 @@ resolved at `GET /api/bundles`).
 | `bundles.yaml` | Bundle definitions: id, name, description, `extends`, ordered `apps` (with `a\|b` alternatives) and a short readme |
 | `bundle_template.yaml` | Commented starting point for a new bundle |
 
-Conventions: one concern per bundle, short readmes, apps sorted by id. An
+Conventions: one concern per bundle, short readmes, apps in install order. An
 extending bundle continues after the inherited order
 (`max(inherited) + order`); duplicates keep their first position.
 
