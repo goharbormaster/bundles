@@ -29,6 +29,10 @@ bundles:
     # One or two sentences about what the bundle installs.
     description: A short summary of the applications this bundle groups.
 
+    # Optional: Lucide icon name (kebab-case, e.g. "database", "git-branch")
+    # shown in the bundle card tile. Unknown names fall back to "layers".
+    icon: layers
+
     # Optional: other bundle ids to include first. Their apps are ordered
     # before this bundle's own apps (see the offset rule above).
     extends:
