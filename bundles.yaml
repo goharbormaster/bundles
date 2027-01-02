@@ -124,7 +124,7 @@ bundles:
     extends:
       - base
     apps:
-      - id: longhorn|openebs|local-path-provisioner
+      - id: longhorn|openebs|local-path-provisioner|rook-ceph|topolvm|democratic-csi|csi-driver-nfs|csi-driver-smb
         order: 1
       - id: snapshot-controller
         order: 2
@@ -133,9 +133,11 @@ bundles:
     readme: |
       # Storage
 
-      Longhorn as the default storage class (OpenEBS or local-path when
-      already installed), the snapshot controller those drivers rely on, and
-      CDI for importing VM images into PVCs.
+      One CSI driver of your choice - Longhorn (the default) or any other
+      catalog driver - plus the snapshot controller and CDI for importing
+      VM images into PVCs. Drivers that need external infrastructure
+      (Rook-Ceph, TopoLVM, NFS/SMB NAS) require their prerequisites on the
+      nodes; adjust the install values accordingly.
 
   - id: data
     name: Data Services
