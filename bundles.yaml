@@ -16,6 +16,7 @@ bundles:
     name: Base
     version: Built-in Core
     description: Essential cluster plumbing - resource metrics, certificate management and an ingress controller.
+    icon: layout-grid
     apps:
       - id: metrics-server
         order: 1
@@ -35,6 +36,7 @@ bundles:
     name: Observability
     version: Built-in Core
     description: Metrics, dashboards, logs and traces - Prometheus, Grafana, Loki, Tempo and an OpenTelemetry collector.
+    icon: activity
     extends:
       - base
     apps:
@@ -62,6 +64,7 @@ bundles:
     name: GitOps
     version: Built-in Core
     description: Source control and continuous delivery - GitLab or Gitea plus Argo CD and Argo Rollouts.
+    icon: git-branch
     extends:
       - base
     apps:
@@ -82,6 +85,7 @@ bundles:
     name: Security
     version: Built-in Core
     description: Runtime detection, policy enforcement and compliance scanning.
+    icon: shield-check
     extends:
       - base
     apps:
@@ -101,6 +105,7 @@ bundles:
     name: Secrets
     version: Built-in Core
     description: Secret delivery and a central vault - External Secrets, Sealed Secrets and Vault.
+    icon: key-round
     extends:
       - base
     apps:
@@ -121,6 +126,7 @@ bundles:
     name: Storage
     version: Built-in Core
     description: A default storage class plus volume snapshots and containerized data import.
+    icon: hard-drive
     extends:
       - base
     apps:
@@ -143,6 +149,7 @@ bundles:
     name: Data Services
     version: Built-in Core
     description: Relational, cache and document databases for apps that need their own state.
+    icon: database
     extends:
       - base
     apps:
@@ -163,6 +170,7 @@ bundles:
     name: Messaging
     version: Built-in Core
     description: Event streaming and lightweight messaging - Kafka and NATS.
+    icon: messages-square
     apps:
       - id: kafka
         order: 1
@@ -178,6 +186,7 @@ bundles:
     name: Service Mesh
     version: Built-in Core
     description: Linkerd CRDs and the Linkerd control plane for mTLS, retries and traffic splitting.
+    icon: waypoints
     apps:
       - id: linkerd-crds
         order: 1
@@ -193,6 +202,7 @@ bundles:
     name: Home Lab
     version: Built-in Core
     description: Bare-metal friendly networking - MetalLB addresses, ExternalDNS into local DNS, and Headlamp.
+    icon: house
     extends:
       - base
     apps:
@@ -214,6 +224,7 @@ bundles:
     name: Autoscaling
     version: Built-in Core
     description: Workload and node scaling - KEDA event-driven scaling, Vertical Pod Autoscaler recommendations and the descheduler.
+    icon: scaling
     extends:
       - base
     apps:
@@ -234,6 +245,7 @@ bundles:
     name: GPU Workloads
     version: Built-in Core
     description: GPU platform for AI workloads - hardware discovery, an AI-aware scheduler (KAI or Volcano) and Kueue job queueing.
+    icon: cpu
     extends:
       - base
     apps:
@@ -259,6 +271,7 @@ bundles:
     name: GPU Sharing
     version: Built-in Core
     description: HAMi virtualizes GPU memory and compute so several Pods can share one accelerator.
+    icon: cpu
     apps:
       - id: hami
         order: 1
@@ -277,6 +290,7 @@ bundles:
     name: Backup
     version: Built-in Core
     description: Cluster backup and restore - Velero with MinIO as the S3 target, on top of the storage stack it needs.
+    icon: archive
     extends:
       - storage
     apps:
@@ -298,6 +312,7 @@ bundles:
     name: Identity
     version: Built-in Core
     description: Single sign-on - Dex or Keycloak as the OIDC provider, with OAuth2 Proxy in front of apps.
+    icon: fingerprint
     extends:
       - base
     apps:
@@ -316,6 +331,7 @@ bundles:
     name: Policy
     version: Built-in Core
     description: Admission policy enforcement - Gatekeeper (OPA) or Kyverno, whichever is installed.
+    icon: scroll-text
     apps:
       - id: gatekeeper|kyverno
         order: 1
@@ -329,6 +345,7 @@ bundles:
     name: Developer Platform
     version: Built-in Core
     description: Everything a team needs on one cluster - the base stack, GitOps delivery, CI and a registry.
+    icon: rocket
     extends:
       - base
       - gitops
@@ -351,6 +368,7 @@ bundles:
     name: Full Stack
     version: Built-in Core
     description: Every workload bundle together - the reference "everything" installation (the GPU bundles are hardware-specific and installed separately).
+    icon: layers
     extends:
       - base
       - observability
